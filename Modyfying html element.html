@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="statusMessage">In progress...</p>
+<p id="paragraphTag">Original text.</p>
+<div id="userInputDisplay">Current Input</div>
+<div id="contentArea"></div>
+<div id="linkContainer"></div>
+<p id="readOnlyText">This is a secret message.</p>
+<div id="richTextSection"><strong>Bold Content</strong></div>
+<script>
+    // 11. Update Text (textContent)
+const status = document.getElementById("statusMessage");
+status.textContent = "Operation Complete!";
+
+// 12. Update Paragraph
+const pTag = document.getElementById("paragraphTag");
+pTag.textContent = "New paragraph text.";
+
+// 13. Clear Text
+document.getElementById("userInputDisplay").textContent = "";
+
+// 14. Add HTML (innerHTML)
+// innerHTML allows the browser to render actual tags like <strong> or <span>
+const content = document.getElementById("contentArea");
+content.innerHTML = "<strong>Important:</strong> Please review.";
+
+// 15. Add Link (innerHTML)
+const linkBox = document.getElementById("linkContainer");
+linkBox.innerHTML = '<a href="https://example.com">Visit Site</a>';
+
+// 16. Get Text
+const secret = document.getElementById("readOnlyText").textContent;
+console.log("Extracted Text:", secret);
+
+// 17. Get HTML
+const richHTML = document.getElementById("richTextSection").innerHTML;
+console.log("Extracted HTML:", richHTML);
+</script>
+</body>
+</html>

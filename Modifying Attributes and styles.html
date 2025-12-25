@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attributes & Styles Lab</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        section { margin-bottom: 25px; padding: 15px; border: 1px solid #eee; border-radius: 8px; }
+        
+        /* Classes for Task 24-27 */
+        .active { border: 3px solid #4CAF50; padding: 5px; }
+        .highlight { background-color: yellow; }
+        .selected { background-color: #3498db; color: white; }
+        .hidden { display: none; }
+        
+        .box { width: fit-content; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Modifying Attributes & Styles</h2>
+
+    <section>
+        <h3>18 & 19. Image Attributes</h3>
+        <img id="my-img" src="https://via.placeholder.com/150" alt="A placeholder image">
+    </section>
+
+    <section>
+        <h3>20 & 26. Button Attributes & Toggle</h3>
+        <button id="disable-btn" disabled>Disabled Button</button>
+        <button id="toggle-btn">Toggle Selection</button>
+    </section>
+
+    <section>
+        <h3>21, 22, 23. Inline Styles</h3>
+        <p id="style-p">I will be styled with JavaScript!</p>
+    </section>
+
+    <section>
+        <h3>24, 25, 27. Class Manipulation</h3>
+        <div id="class-div" class="box">I'm a div for class testing</div>
+        <span id="remove-me" class="highlight">I have a highlight class</span>
+        <div id="check-me" class="hidden">You can't see me, but JS knows I'm hidden</div>
+    </section>
+
+    <script>
+        // --- 18 & 19. Attributes ---
+        const img = document.getElementById('my-img');
+        // 18. Set Attribute
+        img.setAttribute('src', 'https://via.placeholder.com/200/2ecc71/ffffff?text=New+Image');
+        // 19. Get Attribute
+        console.log("19. Image Alt text:", img.getAttribute('alt'));
+
+
+        // --- 20. Remove Attribute ---
+        const disableBtn = document.getElementById('disable-btn');
+        disableBtn.removeAttribute('disabled');
+        disableBtn.textContent = "I am now Enabled!";
+
+
+        // --- 21, 22, 23. Inline Styles ---
+        const p = document.getElementById('style-p');
+        // 21. Background Color
+        p.style.backgroundColor = "lightblue";
+        // 22. Font Size
+        p.style.fontSize = "20px";
+        // 23. Multiple Styles (Color and Weight)
+        p.style.color = "red";
+        p.style.fontWeight = "bold";
+
+
+        // --- 24, 25, 27. ClassList ---
+        const classDiv = document.getElementById('class-div');
+        // 24. Add Class
+        classDiv.classList.add('active');
+
+        // 25. Remove Class
+        const highlightSpan = document.getElementById('remove-me');
+        highlightSpan.classList.remove('highlight');
+
+        // 27. Check Class
+        const checkElement = document.getElementById('check-me');
+        console.log("27. Is the element hidden?", checkElement.classList.contains('hidden'));
+
+
+        // --- 26. Toggle Class ---
+        const toggleBtn = document.getElementById('toggle-btn');
+        toggleBtn.addEventListener('click', () => {
+            console.log("26. Before toggle, contains 'selected'?:", toggleBtn.classList.contains('selected'));
+            
+            toggleBtn.classList.toggle('selected');
+            
+            console.log("26. After toggle, contains 'selected'?:", toggleBtn.classList.contains('selected'));
+        });
+
+    </script>
+</body>
+</html>

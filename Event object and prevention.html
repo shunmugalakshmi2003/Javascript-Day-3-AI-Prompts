@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Object & Prevention</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { margin-bottom: 30px; border: 1px solid #eee; padding: 15px; border-radius: 8px; }
+        h3 { margin-top: 0; color: #333; }
+        
+        /* Styles for Task 47: List */
+        ul { background: #f9f9f9; padding: 20px; cursor: pointer; list-style: none; }
+        li { background: #fff; margin: 5px 0; padding: 10px; border: 1px solid #ddd; }
+        li:hover { background: #eef2ff; }
+
+        /* Styles for Task 50: Bubbling */
+        .grandparent { background: #ff7675; padding: 40px; }
+        .parent { background: #fab1a0; padding: 40px; }
+        .child { background: #ffeaa7; padding: 40px; border: 2px dashed #333; text-align: center; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>Event Object & Prevention Lab</h2>
+
+    <section>
+        <h3>46. Event Target (Button)</h3>
+        <button id="btn-46">Log My Element</button>
+    </section>
+
+    <section>
+        <h3>47. Event Delegation (List)</h3>
+        <p>Click any item; the listener is only on the parent <code>&lt;ul&gt;</code>.</p>
+        <ul id="list-47">
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Cherry</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>48. Prevent Default (Form)</h3>
+        <form id="form-48">
+            <input type="text" placeholder="Type something..." required>
+            <button type="submit">Submit (No Refresh)</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>49. Prevent Default (Link)</h3>
+        <a id="link-49" href="https://google.com">Go to Google</a>
+    </section>
+
+    <section>
+        <h3>50. Event Bubbling</h3>
+        <p>Click the yellow box and check the console order.</p>
+        <div class="grandparent" id="gp">
+            Grandparent
+            <div class="parent" id="p">
+                Parent
+                <div class="child" id="c">
+                    Child (Click Me!)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 46. Event Target (Button)
+        document.getElementById('btn-46').addEventListener('click', (event) => {
+            console.log("Task 46 Target:", event.target);
+        });
+
+        // 47. Event Target (List Item)
+        // 
+        const list = document.getElementById('list-47');
+        list.addEventListener('click', (event) => {
+            // Check if the clicked element is actually an LI
+            if (event.target.tagName === 'LI') {
+                console.log("Task 47 Text:", event.target.textContent);
+            }
+        });
+
+        // 48. Prevent Default (Form)
+        document.getElementById('form-48').addEventListener('submit', (event) => {
+            event.preventDefault(); // This stops the page reload!
+            console.log("Task 48: Form processed client-side!");
+        });
+
+        // 49. Prevent Default (Link)
+        document.getElementById('link-49').addEventListener('click', (event) => {
+            event.preventDefault(); // This stops the navigation!
+            alert("Task 49: Navigation blocked!");
+        });
+
+        // 50. Bubbling Observation
+        // 
+        const gp = document.getElementById('gp');
+        const p = document.getElementById('p');
+        const c = document.getElementById('c');
+
+        gp.addEventListener('click', () => console.log("Bubbling: Grandparent logged"));
+        p.addEventListener('click', () => console.log("Bubbling: Parent logged"));
+        c.addEventListener('click', () => console.log("Bubbling: Child logged"));
+    </script>
+</body>
+</html>

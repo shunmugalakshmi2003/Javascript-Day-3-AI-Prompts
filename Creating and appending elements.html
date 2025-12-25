@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creating & Appending Elements</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { margin-bottom: 20px; border: 1px solid #ddd; padding: 15px; border-radius: 5px; }
+        .dynamic-div { color: #2ecc71; font-weight: bold; margin-top: 10px; }
+        ul { background: #f4f4f4; padding: 20px; }
+        li { margin: 5px 0; padding: 5px; background: white; border: 1px solid #ccc; }
+        .highlight { color: #e67e22; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>DOM Creation Lab</h2>
+
+    <section id="list-section">
+        <h3>Task List</h3>
+        <ul id="my-list">
+            <li id="reference-item">Existing Item (Reference)</li>
+            <li id="item-to-remove">Item to be Removed</li>
+        </ul>
+    </section>
+
+    <script>
+        // --- 28, 29, & 30: Creating a Div ---
+        
+        // 28. Create New Div
+        const myNewDiv = document.createElement('div');
+        console.log("28. Created Div:", myNewDiv);
+
+        // 29. Set Text
+        myNewDiv.textContent = "Dynamically created!";
+        myNewDiv.className = "dynamic-div"; // Adding a class for visibility
+
+        // 30. Append to Body
+        document.body.appendChild(myNewDiv);
+
+
+        // --- 31 & 32: Appending to UL ---
+
+        const list = document.getElementById('my-list');
+
+        // 31. Create List Item
+        const newItem = document.createElement('li');
+        newItem.textContent = "New Task (Appended)";
+
+        // 32. Append to UL (adds to the end)
+        list.appendChild(newItem);
+
+
+        // --- 33: Prepend to UL ---
+
+        // 33. Create another LI and Prepend (adds to the start)
+        const firstItem = document.createElement('li');
+        firstItem.textContent = "First Task (Prepended)";
+        firstItem.classList.add('highlight');
+        list.prepend(firstItem);
+
+
+        // --- 34: Insert Before ---
+
+        // 34. Create third LI and insert before reference
+        const middleItem = document.createElement('li');
+        middleItem.textContent = "Middle Task (Inserted Before)";
+        const reference = document.getElementById('reference-item');
+        
+        list.insertBefore(middleItem, reference);
+
+
+        // --- 35 & 36: Removing Elements ---
+
+        // 35. Remove Child (by reference)
+        const toRemove = document.getElementById('item-to-remove');
+        // We use the parent (list) to remove the child (toRemove)
+        list.removeChild(toRemove);
+        console.log("35. Removed specific item by ID reference");
+
+        // 36. Remove First Child
+        // Note: list.firstElementChild is safer than firstChild to avoid selecting text nodes/whitespace
+        if (list.firstElementChild) {
+            list.removeChild(list.firstElementChild);
+            console.log("36. Removed the first child of the list");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Handling Practice</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { margin-bottom: 30px; border-bottom: 1px solid #ccc; padding-bottom: 15px; }
+        
+        /* Style for Task 38 & 40/41 */
+        .box { width: 150px; height: 100px; border: 2px solid black; margin: 10px 0; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        
+        /* Task 40: Hover Class */
+        .hover-effect { border: 5px dashed #ff4757; transform: scale(1.05); color: #ff4757; font-weight: bold; }
+        
+        img { cursor: pointer; width: 100px; height: auto; }
+    </style>
+</head>
+<body>
+
+    <h2>Event Handling Lab</h2>
+
+    <section>
+        <button id="btn-37">Click Me (Check Console)</button>
+    </section>
+
+    <section>
+        <div id="div-38" class="box">Click to turn Yellow</div>
+    </section>
+
+    <section>
+        <img id="img-39" src="https://via.placeholder.com/100" alt="Sample Image">
+        <p><small>Click image for alert</small></p>
+    </section>
+
+    <section>
+        <div id="hover-div" class="box">Hover over me!</div>
+    </section>
+
+    <section>
+        <label>Type here (Check Console):</label>
+        <input type="text" id="input-42-43" placeholder="Type something...">
+    </section>
+
+    <section>
+        <form id="form-45">
+            <input type="text" placeholder="Form input" required>
+            <button type="submit">Submit Form</button>
+        </form>
+    </section>
+
+    <script>
+        // 37. Button Click
+        document.getElementById('btn-37').addEventListener('click', () => {
+            console.log("Button clicked!");
+        });
+
+        // 38. Div Click
+        const div38 = document.getElementById('div-38');
+        div38.addEventListener('click', () => {
+            div38.style.backgroundColor = "yellow";
+        });
+
+        // 39. Image Click
+        document.getElementById('img-39').addEventListener('click', () => {
+            alert("Image clicked!");
+        });
+
+        // 40. Mouse Over & 41. Mouse Out
+        const hoverDiv = document.getElementById('hover-div');
+        hoverDiv.addEventListener('mouseover', () => {
+            hoverDiv.classList.add('hover-effect');
+        });
+        hoverDiv.addEventListener('mouseout', () => {
+            hoverDiv.classList.remove('hover-effect');
+        });
+
+        // 42. Input Keydown & 43. Input Keyup
+        const inputField = document.getElementById('input-42-43');
+        inputField.addEventListener('keydown', (event) => {
+            console.log("Keydown (key):", event.key);
+        });
+        inputField.addEventListener('keyup', (event) => {
+            console.log("Keyup (current value):", event.target.value);
+        });
+
+        // 44. Page Load
+        window.addEventListener('load', () => {
+            console.log("Page is fully loaded!");
+        });
+
+        // 45. Form Submit
+        document.getElementById('form-45').addEventListener('submit', () => {
+            console.log("Form tried to submit!");
+        });
+    </script>
+</body>
+</html>

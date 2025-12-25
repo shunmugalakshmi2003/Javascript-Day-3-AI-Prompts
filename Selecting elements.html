@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="mainHeading">Welcome to the DOM</h1>
+<div class="card"><h2>Card Title</h2><p>Inner content.</p></div>
+<ul>
+    <li class="item menu-item">Home</li>
+    <li class="item menu-item">About</li>
+    <li class="item menu-item">Contact</li>
+</ul>
+<div class="highlight">I am highlighted!</div>
+<button id="uniqueButton">Click Me</button>
+<ul id="myList">
+    <li>First list item</li>
+</ul>
+<script>
+    // 1. Get by ID
+const heading = document.getElementById("mainHeading");
+console.log("1. Heading Text:", heading.textContent);
+
+// 2. Get by Class (First)
+const firstCard = document.getElementsByClassName("card")[0];
+console.log("2. Card HTML:", firstCard.innerHTML);
+
+// 3. Get by Class (All)
+const items = document.getElementsByClassName("item");
+console.log("3. Items count:", items.length);
+
+// 4. Get by Tag (All)
+const allLis = document.getElementsByTagName("li");
+console.log("4. LI tags count:", allLis.length);
+
+// 5. Query Selector (ID) - Uses CSS-style '#'
+const btn = document.querySelector("#uniqueButton");
+console.log("5. Button ID:", btn.id);
+
+// 6. Query Selector (Class) - Uses CSS-style '.'
+const highlight = document.querySelector(".highlight");
+console.log("6. Highlight class:", highlight.className);
+
+// 7. Query Selector (Tag)
+const firstLi = document.querySelector("li");
+console.log("7. First LI text:", firstLi.textContent);
+
+// 8. Query Selector All (Class)
+const menuItems = document.querySelectorAll(".menu-item");
+console.log("8. Menu items count:", menuItems.length);
+
+// 9. Query Selector All (Tag)
+const allLIsAgain = document.querySelectorAll("li");
+console.log("9. Total LI count:", allLIsAgain.length);
+
+// 10. Specific Child Selector
+// Selects the 'li' that is a direct child of '#myList'
+const specificLi = document.querySelector("#myList > li");
+console.log("10. Child Selector text:", specificLi.textContent);
+</script>
+</body>
+</html>
